@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding a New Song in Planning Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4f8;
+    color: #1c1c1c;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  /* Desktop outer wrapper */
+  .page-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  @media (min-width: 640px) {
+    .page-wrap {
+      padding: 40px 24px;
+    }
+    body {
+      background: #e8edf5;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+      overflow: hidden;
+      padding-bottom: 32px;
+    }
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #2f6fbf 0%, #1a4a8a 100%);
+    padding: 36px 24px 48px;
+    position: relative;
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #d4e8ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+  .header-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 28px;
+    background: #ffffff;
+    border-radius: 28px 28px 0 0;
+  }
+
+  @media (min-width: 640px) {
+    .header {
+      padding: 48px 40px 56px;
+      border-radius: 0;
+    }
+    .header h1 { font-size: 36px; }
+    .header p  { font-size: 16px; }
+    .header-wave { background: transparent; }
+  }
+
+  /* Alert */
+  .alert {
+    margin: 20px 20px 0;
+    border-radius: 14px;
+    background: #fff8f0;
+    border-left: 4px solid #e8713a;
+    padding: 14px 16px;
+  }
+  .alert-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #e8713a;
+    margin-bottom: 6px;
+  }
+  .alert p {
+    font-size: 14px;
+    color: #7a3d10;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 640px) {
+    .alert {
+      margin: 28px 40px 0;
+      padding: 18px 20px;
+    }
+    .alert p { font-size: 15px; }
+  }
+
+  /* Timeline steps */
+  .timeline {
+    padding: 24px 20px 0;
+    position: relative;
+  }
+
+  @media (min-width: 640px) {
+    .timeline { padding: 32px 40px 0; }
+    .tl-title  { font-size: 18px; }
+    .tl-desc   { font-size: 15px; }
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .tl-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2f6fbf;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(47,111,191,0.35);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-line {
+    width: 2px;
+    flex: 1;
+    background: #c8daf5;
+    margin: 4px 0;
+    min-height: 20px;
+  }
+
+  .tl-item:last-child .tl-line {
+    display: none;
+  }
+
+  .tl-content {
+    flex: 1;
+    padding-bottom: 20px;
+  }
+
+  .tl-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1c1c1c;
+    margin-bottom: 6px;
+    padding-top: 6px;
+  }
+
+  .tl-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+  .tl-desc:last-child { margin-bottom: 0; }
+
+  /* Inline chip */
+  .chip {
+    display: inline-block;
+    background: #eaf1fb;
+    color: #1a4a8a;
+    border: 1.5px solid #b5cef0;
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chip.dark {
+    background: #1c1c1c;
+    color: white;
+    border-color: #1c1c1c;
+  }
+
+  /* Path breadcrumb */
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .bc-item {
+    background: #f0f0f0;
+    color: #333;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bc-sep { color: #aaa; font-size: 13px; }
+
+  /* Do/Don't rows */
+  .rules {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .rule {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .rule.yes { background: #edf3fc; color: #1a3a6b; }
+  .rule.no  { background: #fdf2f2; color: #6b1a1a; }
+  .rule-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.06em;
+  }
+  .rule.yes .rule-label { background: #c0d8f5; color: #1a3a6b; }
+  .rule.no  .rule-label { background: #fcc8c8; color: #6b1a1a; }
+
+  /* Info note */
+  .note {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #f0f6ff;
+    border: 1.5px solid #c0d8f8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #1e3a5f;
+    line-height: 1.55;
+  }
+  .note-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+  /* Recap */
+  .recap {
+    margin: 8px 20px 0;
+    background: #f5f8fd;
+    border: 1.5px solid #c0d4f0;
+    border-radius: 16px;
+    padding: 18px 18px;
+  }
+  .recap-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2f6fbf;
+    margin-bottom: 12px;
+  }
+  .recap ol {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .recap li {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    padding-left: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .recap {
+      margin: 8px 40px 0;
+      padding: 24px 24px;
+    }
+    .recap li { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap"><div class="card">
+
+<div class="header">
+  <div class="header-tag">Planning Center · Quick Guide</div>
+  <h1>How to Add a New Song</h1>
+  <p>Step-by-step guide for worship team members</p>
+  <div class="header-wave"></div>
+</div>
+
+<div class="alert">
+  <div class="alert-title">⚠️ Important — Use Desktop</div>
+  <p>Always add new songs from a <strong>desktop browser</strong>, not the mobile app. This ensures you have access to all the required options during import.</p>
+</div>
+
+<div class="timeline">
+
+  <!-- Step 1 -->
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">1</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Go to Songs</div>
+      <p class="tl-desc">In Planning Center on your desktop browser, click <span class="chip dark">🎵 Songs</span> in the top navigation bar.</p>
+    </div>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">2</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Click "Add a Song"</div>
+      <p class="tl-desc">Click the <span class="chip">+ Add a Song</span> button to begin the import process.</p>
+    </div>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">3</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Search for the Song</div>
+      <p class="tl-desc">Search by <strong>song title</strong> or enter the <strong>CCLI number</strong> if you have it. Select the correct song from the results.</p>
+    </div>
+  </div>
+
+  <!-- Step 4 -->
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">4</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Select the Key</div>
+      <p class="tl-desc">Choose the key you want the song in. This follows the same process as adding a key to an existing song.</p>
+      <div class="note">
+        <span class="note-icon">ℹ️</span>
+        <span>Do <strong>not</strong> add a Capo here — capos are handled in <strong>Music Stand</strong>.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5 -->
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">5</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Select Files to Import</div>
+      <p class="tl-desc">In the <strong>Select Files to Import</strong> section, check only:</p>
+      <div class="rules">
+        <div class="rule yes"><span class="rule-label">Select</span><span><strong>ChordPro (Editable)</strong> — this is the only option you need.</span></div>
+        <div class="rule no"><span class="rule-label">Leave</span><span>Everything else unchecked.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 6 -->
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">6</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Click Submit</div>
+      <p class="tl-desc">Click <span class="chip dark">Submit</span> to complete the import.</p>
+      <div class="note">
+        <span class="note-icon">⏳</span>
+        <span>You'll see a message that the song is being imported from SongSelect. This may take a few moments — that's normal!</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="recap">
+  <div class="recap-title">Quick Recap</div>
+  <ol>
+    <li>Open Planning Center on a <strong>desktop browser</strong></li>
+    <li>Click <strong>Songs</strong> → <strong>Add a Song</strong></li>
+    <li>Search by title or CCLI number, then select the song</li>
+    <li>Select the Key — do <strong>not</strong> add a Capo</li>
+    <li>Under Select Files to Import, check <strong>ChordPro (Editable)</strong> only</li>
+    <li>Click <strong>Submit</strong> and wait for the import to complete</li>
+  </ol>
+</div>
+
+</div></div>
+
+</body>
+</html>

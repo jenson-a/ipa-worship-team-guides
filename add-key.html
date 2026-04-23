@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding a Key in Planning Center</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f0f4f8;
+    color: #1c1c1c;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  /* Desktop outer wrapper */
+  .page-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  @media (min-width: 640px) {
+    .page-wrap {
+      padding: 40px 24px;
+    }
+    body {
+      background: #e8edf5;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.08);
+      overflow: hidden;
+      padding-bottom: 32px;
+    }
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #2f6fbf 0%, #1a4a8a 100%);
+    padding: 36px 24px 48px;
+    position: relative;
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #d4e8ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+  .header-wave {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 28px;
+    background: #ffffff;
+    border-radius: 28px 28px 0 0;
+  }
+
+  @media (min-width: 640px) {
+    .header {
+      padding: 48px 40px 56px;
+      border-radius: 0;
+    }
+    .header h1 { font-size: 36px; }
+    .header p  { font-size: 16px; }
+    .header-wave { background: transparent; }
+  }
+
+  /* Alert */
+  .alert {
+    margin: 20px 20px 0;
+    border-radius: 14px;
+    background: #fff8f0;
+    border-left: 4px solid #e8713a;
+    padding: 14px 16px;
+  }
+  .alert-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #e8713a;
+    margin-bottom: 6px;
+  }
+  .alert p {
+    font-size: 14px;
+    color: #7a3d10;
+    line-height: 1.55;
+  }
+
+  @media (min-width: 640px) {
+    .alert {
+      margin: 28px 40px 0;
+      padding: 18px 20px;
+    }
+    .alert p { font-size: 15px; }
+  }
+
+  /* Timeline steps */
+  .timeline {
+    padding: 24px 20px 0;
+    position: relative;
+  }
+
+  @media (min-width: 640px) {
+    .timeline { padding: 32px 40px 0; }
+    .tl-title  { font-size: 18px; }
+    .tl-desc   { font-size: 15px; }
+  }
+
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    margin-bottom: 6px;
+  }
+
+  .tl-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+  }
+
+  .tl-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #2f6fbf;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(47,111,191,0.35);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tl-line {
+    width: 2px;
+    flex: 1;
+    background: #c8daf5;
+    margin: 4px 0;
+    min-height: 20px;
+  }
+
+  .tl-item:last-child .tl-line {
+    display: none;
+  }
+
+  .tl-content {
+    flex: 1;
+    padding-bottom: 20px;
+  }
+
+  .tl-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1c1c1c;
+    margin-bottom: 6px;
+    padding-top: 6px;
+  }
+
+  .tl-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+  .tl-desc:last-child { margin-bottom: 0; }
+
+  /* Inline chip */
+  .chip {
+    display: inline-block;
+    background: #eaf1fb;
+    color: #1a4a8a;
+    border: 1.5px solid #b5cef0;
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .chip.dark {
+    background: #1c1c1c;
+    color: white;
+    border-color: #1c1c1c;
+  }
+
+  /* Path breadcrumb */
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    margin-top: 8px;
+  }
+  .bc-item {
+    background: #f0f0f0;
+    color: #333;
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .bc-sep { color: #aaa; font-size: 13px; }
+
+  /* Do/Don't rows */
+  .rules {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .rule {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .rule.yes { background: #edf3fc; color: #1a3a6b; }
+  .rule.no  { background: #fdf2f2; color: #6b1a1a; }
+  .rule-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    letter-spacing: 0.06em;
+  }
+  .rule.yes .rule-label { background: #c0d8f5; color: #1a3a6b; }
+  .rule.no  .rule-label { background: #fcc8c8; color: #6b1a1a; }
+
+  /* Key example */
+  .key-ex {
+    display: inline-block;
+    background: #1c1c1c;
+    color: white;
+    border-radius: 8px;
+    padding: 4px 14px;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin: 4px 0;
+  }
+
+  /* Recap */
+  .recap {
+    margin: 8px 20px 0;
+    background: #f5f8fd;
+    border: 1.5px solid #c0d4f0;
+    border-radius: 16px;
+    padding: 18px 18px;
+  }
+  .recap-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #2f6fbf;
+    margin-bottom: 12px;
+  }
+  .recap ol {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .recap li {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    padding-left: 4px;
+  }
+
+  @media (min-width: 640px) {
+    .recap {
+      margin: 8px 40px 0;
+      padding: 24px 24px;
+    }
+    .recap li { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-wrap"><div class="card">
+
+<div class="header">
+  <div class="header-tag">Planning Center · Quick Guide</div>
+  <h1>How to Add a Key to a Song</h1>
+  <p>Step-by-step for worship team members</p>
+  <div class="header-wave"></div>
+</div>
+
+<div class="alert">
+  <div class="alert-title">⚠️ Heads Up — New Process</div>
+  <p>Do <strong>not</strong> turn on the <em>SongSelect Chord Chart</em> toggle — leave it <strong>off</strong>. Also, do <strong>not</strong> add a Capo here — capos are handled in <em>Music Stand</em>.</p>
+</div>
+
+<div class="timeline">
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">1</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Go to the Songs tab</div>
+      <p class="tl-desc">Tap <span class="chip dark">🎵 Songs</span> at the bottom of the app, then tap the song you want to update.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">2</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Open the Arrangement</div>
+      <p class="tl-desc">Tap the arrangement name on the Song Details screen.</p>
+      <div class="breadcrumb">
+        <span class="bc-item">Song Details</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-item">Bethel Music</span>
+        <span class="bc-sep" style="font-size:12px;color:#aaa;">(or your arrangement)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">3</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Tap the Keys tab</div>
+      <p class="tl-desc">In the Arrangement screen, tap the <span class="chip">🔑 KEYS</span> tab, then tap <span class="chip">+ Add Key</span>.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">4</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Set the Start Key</div>
+      <p class="tl-desc">Choose the key you want, e.g. <span class="key-ex">C Major</span>. The End Key can stay as <em>Same</em>.</p>
+    </div>
+  </div>
+
+  <div class="tl-item">
+    <div class="tl-left">
+      <div class="tl-dot">5</div>
+      <div class="tl-line"></div>
+    </div>
+    <div class="tl-content">
+      <div class="tl-title">Leave toggles alone & Save</div>
+      <div class="rules">
+        <div class="rule no"><span class="rule-label">Don't</span><span>Enable the <strong>SongSelect Chord Chart</strong> toggle — leave it off.</span></div>
+        <div class="rule no"><span class="rule-label">Don't</span><span>Add a Capo — handled in <strong>Music Stand</strong>.</span></div>
+        <div class="rule yes"><span class="rule-label">Do</span><span>Tap <strong>Save</strong> in the top-right corner.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="recap">
+  <div class="recap-title">Quick Recap</div>
+  <ol>
+    <li>Songs → tap the song → tap the arrangement</li>
+    <li>Tap the <strong>Keys</strong> tab → <strong>Add Key</strong></li>
+    <li>Set the Start Key</li>
+    <li>Do <strong>not</strong> enable the SongSelect Chord Chart toggle or add a Capo</li>
+    <li>Tap <strong>Save</strong></li>
+  </ol>
+</div>
+</div></div>
+
+</body>
+</html>
